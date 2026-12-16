@@ -6,7 +6,7 @@
 # Parameterized entirely by jungla.conf (sourcing it from the sibling skill dir):
 #   JUNGLA_CLOUD_BACKEND  - "claude-cloud" (current) | "antigravity-remote"
 #   JUNGLA_REMOTE_PROJECT - remote project name/ID (e.g. "upex-my-mentor")
-#   JUNGLA_REMOTE_REPO    - GitHub repo "<owner>/<repo>" (e.g. "upex-galaxy/upex-my-mentor")
+#   JUNGLA_REMOTE_REPO    - GitHub repo "<owner>/<repo>" (e.g. "upex-galaxy/upex-mymentor")
 #   JUNGLA_BRANCH         - base integration branch for PRs (e.g. "staging")
 #   JUNGLA_STATE_DIR      - state/log directory outside git
 #
