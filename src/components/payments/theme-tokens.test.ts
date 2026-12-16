@@ -6,12 +6,17 @@ const root = join(import.meta.dir, '../../..')
 const files = [
   'src/components/payments/connect-bank-account-card.tsx',
   'src/components/payments/stripe-connect-status-badge.tsx',
+  'src/components/auth/forgot-password-form.tsx',
+  'src/components/auth/password-strength.tsx',
+  'src/components/profile/basic-profile-form.tsx',
+  'src/components/profile/mentor-profile-form.tsx',
+  'src/components/profile/skills-input.tsx',
 ]
-const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|yellow)-\d{2,3}(?:\/\d+)?\b/g
+const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|yellow|amber)-\d{2,3}(?:\/\d+)?\b/g
 
-describe('stripe connect theme tokens', () => {
+describe('status theme tokens', () => {
   for (const file of files) {
-    test(`${file} has no green-* or yellow-* utility classes`, () => {
+    test(`${file} has no green-*, yellow-* or amber-* utility classes`, () => {
       const source = readFileSync(join(root, file), 'utf8')
       expect(source.match(hardcoded) ?? []).toEqual([])
     })

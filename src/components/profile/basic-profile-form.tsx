@@ -111,9 +111,9 @@ export function BasicProfileForm({
           {successMessage && (
             <Alert
               data-testid="success_alert"
-              className="border-green-500 bg-green-50 text-green-700"
+              className="border-success-border bg-success-soft text-success-foreground"
             >
-              <CheckCircle2 className="h-4 w-4 text-green-600" />
+              <CheckCircle2 className="h-4 w-4 text-success" />
               <AlertDescription>{successMessage}</AlertDescription>
             </Alert>
           )}

@@ -115,8 +115,8 @@ export function MentorProfileForm({
 
           {/* Success alert */}
           {successMessage && (
-            <Alert data-testid="success_alert" className="border-green-500 bg-green-50 text-green-700">
-              <CheckCircle2 className="h-4 w-4 text-green-600" />
+            <Alert data-testid="success_alert" className="border-success-border bg-success-soft text-success-foreground">
+              <CheckCircle2 className="h-4 w-4 text-success" />
               <AlertDescription>{successMessage}</AlertDescription>
             </Alert>
           )}
