@@ -28,8 +28,8 @@ export function PasswordStrengthIndicator({
               'h-1 flex-1 rounded-full transition-colors duration-200',
               index < metCount
                 ? allMet
-                  ? 'bg-green-500'
-                  : 'bg-yellow-500'
+                  ? 'bg-success'
+                  : 'bg-warning'
                 : 'bg-muted'
             )}
           />
@@ -52,7 +52,7 @@ function RequirementItem({ requirement }: { requirement: PasswordRequirement }) 
       data-testid="requirement_item"
       className={cn(
         'flex items-center gap-2 text-xs transition-colors duration-200',
-        requirement.met ? 'text-green-600' : 'text-muted-foreground'
+        requirement.met ? 'text-success-foreground' : 'text-muted-foreground'
       )}
     >
       {requirement.met ? (
