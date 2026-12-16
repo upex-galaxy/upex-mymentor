@@ -76,7 +76,7 @@ export function buildQaGuideConfig(options?: {
     buildShaShort: formatShortBuildSha(options?.commitSha),
     jiraProjectKey: 'MYM',
     jiraProjectUrl: 'https://upexguild1.atlassian.net/projects/MYM',
-    repoUrl: 'https://github.com/upex-galaxy/upex-my-mentor',
+    repoUrl: 'https://github.com/upex-galaxy/upex-mymentor',
     stagingUrl: 'https://staging-upexmymentor.vercel.app',
     openApiAliasPath: '/api/openapi.json',
     openApiCanonicalPath: '/api/openapi',

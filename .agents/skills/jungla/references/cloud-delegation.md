@@ -12,7 +12,7 @@ All per-project values come from `jungla.conf`, so the exact same wrapper and re
 | --- | --- | --- |
 | `JUNGLA_CLOUD_BACKEND` | Cloud execution backend (`claude-cloud` current, or `antigravity-remote` when it returns) | `"claude-cloud"` |
 | `JUNGLA_REMOTE_PROJECT` | Antigravity Remote project name or ID passed to `--project` | `"upex-my-mentor"` |
-| `JUNGLA_REMOTE_REPO` | Target GitHub repository (`<owner>/<repo>`) cloned inside the devbox | `"upex-galaxy/upex-my-mentor"` |
+| `JUNGLA_REMOTE_REPO` | Target GitHub repository (`<owner>/<repo>`) cloned inside the devbox | `"upex-galaxy/upex-mymentor"` |
 | `JUNGLA_BRANCH` | Integration base branch targeted by the worker's PR | `"staging"` |
 
 Optional runtime overrides (env vars or CLI flags): `JUNGLA_CLOUD_TIMEOUT` (default `1800`s), `JUNGLA_CLOUD_MODEL`, `JUNGLA_CLOUD_EFFORT`.
@@ -59,9 +59,9 @@ Verified with a non-destructive read-only probe against `agy --remote-agent --pr
 - **Remote project attachment**: `--project upex-my-mentor` logged `Project Not Found: Remote project upex-my-mentor not found, using this machine's default remote project` and attached cleanly to the machine's default remote devbox on the signed-in Google AI Ultra account.
 - **OS / Environment**: `Linux devbox 6.18.65 #1-DevBox SMP PREEMPT_DYNAMIC x86_64 GNU/Linux` (user `antigravity`, home `/home/antigravity`).
 - **Preinstalled toolchain**: `git` (`/usr/bin/git`), `gh` (`/opt/antigravity/bin/gh`), `bun` (`/usr/local/bun/bin/bun`), `node` (`/opt/nvm/current/bin/node`), `npm` (`/opt/nvm/current/bin/npm`), and `python3` (`/opt/pyenv/shims/python3`) are all preinstalled on `PATH`.
-- **GitHub auth & repo access**: `gh auth status` reports an active HTTPS login as `saiotest` (`GH_TOKEN`, active account `true`). `gh repo view upex-galaxy/upex-my-mentor --json nameWithOwner,viewerPermission` returns `{"nameWithOwner":"upex-galaxy/upex-my-mentor","viewerPermission":"ADMIN"}`, and `git ls-remote https://github.com/upex-galaxy/upex-my-mentor.git HEAD` succeeds.
+- **GitHub auth & repo access**: `gh auth status` reports an active HTTPS login as `saiotest` (`GH_TOKEN`, active account `true`). `gh repo view upex-galaxy/upex-mymentor --json nameWithOwner,viewerPermission` returns `{"nameWithOwner":"upex-galaxy/upex-mymentor","viewerPermission":"ADMIN"}`, and `git ls-remote https://github.com/upex-galaxy/upex-mymentor.git HEAD` succeeds.
 - **1-time UI/auth prerequisite for `upex-my-mentor`**:
-  - **GitHub auth**: **None** — `saiotest` already has `ADMIN` write access to `upex-galaxy/upex-my-mentor` for clone, push, and PR creation.
+  - **GitHub auth**: **None** — `saiotest` already has `ADMIN` write access to `upex-galaxy/upex-mymentor` for clone, push, and PR creation.
   - **Named remote project (optional)**: Create `upex-my-mentor` once in Antigravity App / `antigravity.google.com` (or via `/projects` / `--new-project`) if you want a dedicated remote project instead of falling back to the machine's default remote project.
   - **Runtime env vars (if tests need them)**: Configure non-public test secrets via Antigravity Remote **Project Settings > Environment** (or `/credentials` in `agy --remote-agent`) — never pass local `.env` values through prompts or `jungla.conf`.
 
