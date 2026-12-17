@@ -48,12 +48,12 @@ interface CleanupSummary {
 }
 
 /**
- * POST /api/cron/cleanup-bookings
+ * GET and POST /api/cron/cleanup-bookings
  *
- * Triggered by Vercel Cron scheduler (hourly)
- * Can also be triggered manually for testing (with CRON_SECRET)
+ * Vercel Cron calls GET (hourly); POST remains for manual runs.
+ * Both require the CRON_SECRET bearer token.
  */
-export async function POST(request: NextRequest) {
+async function handler(request: NextRequest) {
   // Verify authorization
   const authHeader = request.headers.get('authorization')
   const cronSecret = process.env.CRON_SECRET
@@ -215,16 +215,5 @@ export async function POST(request: NextRequest) {
   }
 }
 
-/**
- * GET /api/cron/cleanup-bookings
- *
- * Health check endpoint for the cron job
- */
-export async function GET() {
-  return NextResponse.json({
-    status: 'ok',
-    job: 'cleanup-bookings',
-    schedule: '0 * * * *', // Hourly
-    description: 'Cancels pending_payment bookings older than 24h or with passed session dates',
-  })
-}
+export const GET = handler
+export const POST = handler
