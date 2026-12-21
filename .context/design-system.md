@@ -57,7 +57,7 @@ Semantic status colors defined in `src/app/globals.css` (`:root` and `.dark`) an
 
 Light values equal Tailwind green/yellow 600, 800, 50, 100 and 200. Text pairs (`foreground` on `soft` or `muted`) meet WCAG AA in both themes. `text-success` and `text-warning` are for icons only (3:1 non-text contrast), never body text.
 
-Applied in: `src/components/payments/connect-bank-account-card.tsx`, `src/components/payments/stripe-connect-status-badge.tsx`, `src/components/auth/forgot-password-form.tsx`, `src/components/auth/password-strength.tsx`, `src/components/profile/basic-profile-form.tsx`, `src/components/profile/mentor-profile-form.tsx`, `src/components/profile/skills-input.tsx`. A test (`src/components/payments/theme-tokens.test.ts`) fails if those files use `green-*`, `yellow-*` or `amber-*` classes.
+Applied in: `src/components/payments/connect-bank-account-card.tsx`, `src/components/payments/stripe-connect-status-badge.tsx`, `src/components/auth/forgot-password-form.tsx`, `src/components/auth/password-strength.tsx`, `src/components/profile/basic-profile-form.tsx`, `src/components/profile/mentor-profile-form.tsx`, `src/components/profile/skills-input.tsx`, `src/app/(main)/review/submit/page.tsx`. A test (`src/components/payments/theme-tokens.test.ts`) fails if those files use `green-*`, `yellow-*` or `amber-*` classes.
 
 ### Colores de Gráficos (Chart)
 

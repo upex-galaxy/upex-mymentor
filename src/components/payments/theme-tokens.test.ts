@@ -11,6 +11,7 @@ const files = [
   'src/components/profile/basic-profile-form.tsx',
   'src/components/profile/mentor-profile-form.tsx',
   'src/components/profile/skills-input.tsx',
+  'src/app/(main)/review/submit/page.tsx',
 ]
 const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|yellow|amber)-\d{2,3}(?:\/\d+)?\b/g
 
