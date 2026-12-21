@@ -1,7 +1,7 @@
 /**
  * System API Schemas
  *
- * POST /api/cron/process-payouts - Process pending payouts (cron job)
+ * GET, POST /api/cron/process-payouts - Process pending payouts (cron job)
  * POST /api/email/booking-confirmation - Send booking confirmation email
  * POST /api/testing/trigger-confirmation - Trigger email for testing
  */
@@ -84,16 +84,17 @@ export const TriggerConfirmationRequestSchema = z.object({
 // Register Paths
 // ============================================================================
 
-// POST /api/cron/process-payouts
-registry.registerPath({
-  method: 'post',
-  path: '/cron/process-payouts',
-  summary: 'Process pending payouts',
-  description: `
+// GET, POST /api/cron/process-payouts
+for (const method of ['get', 'post'] as const) {
+  registry.registerPath({
+    method,
+    path: '/cron/process-payouts',
+    summary: 'Process pending payouts',
+    description: `
 Processes payouts for completed mentoring sessions.
 
 **Schedule:**
-This endpoint is called daily by Vercel Cron at midnight UTC.
+This endpoint is called daily by Vercel Cron at midnight UTC with GET. POST runs the same job.
 
 **Payout Logic:**
 1. Find all completed sessions that haven't been paid out
@@ -107,36 +108,37 @@ This endpoint is called daily by Vercel Cron at midnight UTC.
 
 **Manual Trigger:**
 Can be called manually for testing with the correct CRON_SECRET.
-  `.trim(),
-  tags: ['System'],
-  security: [{ cronAuth: [] }],
-  responses: {
-    200: {
-      description: 'Payout job completed',
-      content: {
-        'application/json': {
-          schema: PayoutJobSummarySchema,
+    `.trim(),
+    tags: ['System'],
+    security: [{ cronAuth: [] }],
+    responses: {
+      200: {
+        description: 'Payout job completed',
+        content: {
+          'application/json': {
+            schema: PayoutJobSummarySchema,
+          },
+        },
+      },
+      401: {
+        description: 'Unauthorized - invalid or missing CRON_SECRET',
+        content: {
+          'application/json': {
+            schema: ErrorResponseSchema,
+          },
+        },
+      },
+      500: {
+        description: 'Internal server error',
+        content: {
+          'application/json': {
+            schema: ErrorResponseSchema,
+          },
         },
       },
     },
-    401: {
-      description: 'Unauthorized - invalid or missing CRON_SECRET',
-      content: {
-        'application/json': {
-          schema: ErrorResponseSchema,
-        },
-      },
-    },
-    500: {
-      description: 'Internal server error',
-      content: {
-        'application/json': {
-          schema: ErrorResponseSchema,
-        },
-      },
-    },
-  },
-})
+  })
+}
 
 // POST /api/email/booking-confirmation
 registry.registerPath({
