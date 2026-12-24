@@ -12,12 +12,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import { processPayouts } from '@/lib/payments/payout-service'
 
 /**
- * POST /api/cron/process-payouts
+ * GET and POST /api/cron/process-payouts
  *
- * Triggered by Vercel Cron scheduler (daily at midnight UTC)
- * Can also be triggered manually for testing (with CRON_SECRET)
+ * Vercel Cron calls GET (daily at midnight UTC); POST remains for manual runs.
+ * Both require the CRON_SECRET bearer token.
  */
-export async function POST(request: NextRequest) {
+async function handler(request: NextRequest) {
   // Verify authorization
   const authHeader = request.headers.get('authorization')
   const cronSecret = process.env.CRON_SECRET
@@ -83,16 +83,5 @@ export async function POST(request: NextRequest) {
   }
 }
 
-/**
- * GET /api/cron/process-payouts
- *
- * Health check endpoint for the cron job
- */
-export async function GET() {
-  return NextResponse.json({
-    status: 'ok',
-    job: 'process-payouts',
-    schedule: '0 0 * * *', // Daily at midnight UTC
-    description: 'Processes mentor payouts for completed sessions (24h+ ago)',
-  })
-}
+export const GET = handler
+export const POST = handler

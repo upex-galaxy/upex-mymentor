@@ -93,7 +93,7 @@ export function SkillsInput({
           className={cn(
             'flex-1',
             error && 'border-destructive focus-visible:ring-destructive',
-            duplicateWarning && 'border-amber-500 focus-visible:ring-amber-500'
+            duplicateWarning && 'border-warning focus-visible:ring-warning'
           )}
           aria-invalid={!!error}
           aria-describedby={error ? 'skills-error' : undefined}
@@ -112,7 +112,7 @@ export function SkillsInput({
 
       {/* Duplicate warning */}
       {duplicateWarning && (
-        <p data-testid="duplicate_warning" className="text-sm text-amber-600">
+        <p data-testid="duplicate_warning" className="text-sm text-warning-foreground">
           Esta especialidad ya está añadida
         </p>
       )}
@@ -149,7 +149,7 @@ export function SkillsInput({
           {value.length} de {maxSkills} especialidades
         </span>
         {isAtLimit && (
-          <span data-testid="limit_warning" className="text-amber-600">Límite alcanzado</span>
+          <span data-testid="limit_warning" className="text-warning-foreground">Límite alcanzado</span>
         )}
       </div>
 

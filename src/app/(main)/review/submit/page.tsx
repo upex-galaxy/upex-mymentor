@@ -72,7 +72,7 @@ function NotEligibleMessage({
     { icon: React.ReactNode; title: string; description: string }
   > = {
     not_authenticated: {
-      icon: <AlertCircle className="h-12 w-12 text-yellow-500" />,
+      icon: <AlertCircle className="h-12 w-12 text-warning" />,
       title: 'Inicia sesión',
       description: 'Debes iniciar sesión para dejar una valoración.',
     },
@@ -87,19 +87,19 @@ function NotEligibleMessage({
       description: 'No tienes permiso para valorar esta sesión.',
     },
     not_completed: {
-      icon: <Clock className="h-12 w-12 text-yellow-500" />,
+      icon: <Clock className="h-12 w-12 text-warning" />,
       title: 'Sesión no completada',
       description:
         'La sesión aún no ha sido marcada como completada. Podrás dejar tu valoración una vez finalice.',
     },
     too_early: {
-      icon: <Clock className="h-12 w-12 text-yellow-500" />,
+      icon: <Clock className="h-12 w-12 text-warning" />,
       title: 'Espera un momento',
       description:
         'Podrás dejar tu valoración 1 hora después de completar la sesión.',
     },
     already_reviewed: {
-      icon: <CheckCircle2 className="h-12 w-12 text-green-500" />,
+      icon: <CheckCircle2 className="h-12 w-12 text-success" />,
       title: 'Ya dejaste una valoración',
       description: 'Ya has valorado esta sesión. Gracias por tu feedback.',
     },

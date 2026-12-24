@@ -35,8 +35,8 @@ export function ReviewCard({ review, onFlag }: ReviewCardProps) {
                   key={i}
                   className={`h-4 w-4 ${
                     i < review.rating
-                      ? 'fill-yellow-400 text-yellow-400'
-                      : 'text-gray-300'
+                      ? 'fill-rating text-rating'
+                      : 'text-rating-empty'
                   }`}
                 />
               ))}

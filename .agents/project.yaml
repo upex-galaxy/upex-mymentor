@@ -8,12 +8,12 @@ project:
   webapp_domain: mymentor.upexgalaxy.com
 
 backend:
-  backend_repo: upex-galaxy/upex-my-mentor
+  backend_repo: upex-galaxy/upex-mymentor
   backend_stack: Next.js 15 App Router API routes + Supabase
   backend_entry: src/app/api
 
 frontend:
-  frontend_repo: upex-galaxy/upex-my-mentor
+  frontend_repo: upex-galaxy/upex-mymentor
   frontend_stack: Next.js 15 (App Router) + React 19 + Tailwind CSS 3 + shadcn/ui
   frontend_entry: src/app
   design_md_path: .context/design-system.md

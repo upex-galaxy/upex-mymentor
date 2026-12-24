@@ -210,7 +210,7 @@ For comprehensive guides including Postman collections and Playwright integratio
       `.trim(),
       contact: {
         name: 'Upex QA Team',
-        url: 'https://github.com/upex-galaxy/upex-my-mentor',
+        url: 'https://github.com/upex-galaxy/upex-mymentor',
       },
       license: {
         name: 'Private',

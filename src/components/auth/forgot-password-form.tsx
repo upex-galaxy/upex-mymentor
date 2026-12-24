@@ -59,8 +59,8 @@ export function ForgotPasswordForm() {
   if (isSubmitted) {
     return (
       <div data-testid="success_message" className="space-y-6 text-center">
-        <div className="mx-auto h-12 w-12 rounded-full bg-green-100 flex items-center justify-center">
-          <CheckCircle className="h-6 w-6 text-green-600" />
+        <div className="mx-auto h-12 w-12 rounded-full bg-success-muted flex items-center justify-center">
+          <CheckCircle className="h-6 w-6 text-success" />
         </div>
         <div className="space-y-2">
           <h3 className="text-lg font-semibold">Revisa tu correo</h3>

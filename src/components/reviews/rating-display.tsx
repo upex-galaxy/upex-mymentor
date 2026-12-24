@@ -23,7 +23,7 @@ export function RatingDisplay({ rating, totalReviews, size = 'md' }: RatingDispl
     return (
       <div data-testid="rating-display" className={`flex items-center ${classes.container}`}>
         <div className="flex items-center gap-1 text-muted-foreground">
-          <Star className={`${classes.star} text-gray-300`} />
+          <Star className={`${classes.star} text-rating-empty`} />
           <span>Sin valoraciones aún</span>
         </div>
       </div>
@@ -43,19 +43,19 @@ export function RatingDisplay({ rating, totalReviews, size = 'md' }: RatingDispl
         {Array.from({ length: fullStars }).map((_, i) => (
           <Star
             key={`full-${i}`}
-            className={`${classes.star} fill-yellow-400 text-yellow-400`}
+            className={`${classes.star} fill-rating text-rating`}
           />
         ))}
 
         {/* Partial star */}
         {partialFill > 0 && (
           <div className="relative">
-            <Star className={`${classes.star} text-gray-300`} />
+            <Star className={`${classes.star} text-rating-empty`} />
             <div
               className="absolute inset-0 overflow-hidden"
               style={{ width: `${partialFill * 100}%` }}
             >
-              <Star className={`${classes.star} fill-yellow-400 text-yellow-400`} />
+              <Star className={`${classes.star} fill-rating text-rating`} />
             </div>
           </div>
         )}
@@ -64,7 +64,7 @@ export function RatingDisplay({ rating, totalReviews, size = 'md' }: RatingDispl
         {Array.from({ length: emptyStars }).map((_, i) => (
           <Star
             key={`empty-${i}`}
-            className={`${classes.star} text-gray-300`}
+            className={`${classes.star} text-rating-empty`}
           />
         ))}
       </div>
