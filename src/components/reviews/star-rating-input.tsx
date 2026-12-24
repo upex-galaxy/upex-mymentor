@@ -83,8 +83,8 @@ export function StarRatingInput({
               className={cn(
                 'h-8 w-8 transition-colors duration-150',
                 isFilled
-                  ? 'fill-yellow-400 text-yellow-400'
-                  : 'text-gray-300 hover:text-yellow-200'
+                  ? 'fill-rating text-rating'
+                  : 'text-rating-empty hover:text-rating-hover'
               )}
             />
           </button>

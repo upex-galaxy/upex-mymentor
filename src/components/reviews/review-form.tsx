@@ -78,8 +78,8 @@ export function ReviewForm({
     return (
       <Card data-testid="reviewForm" className="w-full max-w-md mx-auto shadow-lg rounded-xl">
         <CardContent className="pt-8 pb-8 text-center">
-          <div data-testid="review_success_state" className="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
-            <Check className="h-8 w-8 text-green-600" />
+          <div data-testid="review_success_state" className="w-16 h-16 mx-auto mb-4 bg-success-muted rounded-full flex items-center justify-center">
+            <Check className="h-8 w-8 text-success" />
           </div>
           <h2 data-testid="success_title" className="text-xl font-semibold mb-2">
             ¡Gracias por tu valoración!

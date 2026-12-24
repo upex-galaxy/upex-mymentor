@@ -59,6 +59,18 @@ Light values equal Tailwind green/yellow 600, 800, 50, 100 and 200. Text pairs (
 
 Applied in: `src/components/payments/connect-bank-account-card.tsx`, `src/components/payments/stripe-connect-status-badge.tsx`, `src/components/auth/forgot-password-form.tsx`, `src/components/auth/password-strength.tsx`, `src/components/profile/basic-profile-form.tsx`, `src/components/profile/mentor-profile-form.tsx`, `src/components/profile/skills-input.tsx`, `src/app/(main)/review/submit/page.tsx`. A test (`src/components/payments/theme-tokens.test.ts`) fails if those files use `green-*`, `yellow-*` or `amber-*` classes.
 
+### Rating Tokens
+
+Star rating colors defined in `src/app/globals.css` (`:root` and `.dark`, same values in both) and mapped in `tailwind.config.ts`. Use them instead of `yellow-*` / `gray-*` utilities in review components.
+
+| Token | Tailwind classes | Value | Use |
+|-------|------------------|-------|-----|
+| **Rating** | `text-rating`, `fill-rating`, `bg-rating` | `47.9 95.8% 53.1%` (yellow-400) | Filled stars and rating bars |
+| **Rating Hover** | `hover:text-rating-hover` | `52.8 98.3% 76.9%` (yellow-200) | Star hover preview in the rating input |
+| **Rating Empty** | `text-rating-empty` | `216 12.2% 83.9%` (gray-300) | Empty stars |
+
+Applied in: `src/components/reviews/rating-breakdown.tsx`, `rating-display.tsx`, `review-card.tsx`, `review-form.tsx` (success state uses the Success tokens) and `star-rating-input.tsx`. `src/components/payments/theme-tokens.test.ts` covers them.
+
 ### Colores de Gráficos (Chart)
 
 | Color | HSL | Uso |

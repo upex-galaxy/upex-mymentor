@@ -27,13 +27,13 @@ export function RatingBreakdown({ distribution, totalReviews }: RatingBreakdownP
             {/* Rating label */}
             <div className="flex items-center gap-1 w-12 shrink-0">
               <span className="font-medium">{rating}</span>
-              <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+              <Star className="h-3 w-3 fill-rating text-rating" />
             </div>
 
             {/* Progress bar */}
             <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
               <div
-                className="h-full bg-yellow-400 rounded-full transition-all duration-300"
+                className="h-full bg-rating rounded-full transition-all duration-300"
                 style={{ width: `${percentage}%` }}
               />
             </div>
