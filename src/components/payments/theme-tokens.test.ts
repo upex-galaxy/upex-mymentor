@@ -17,12 +17,15 @@ const files = [
   'src/components/reviews/review-card.tsx',
   'src/components/reviews/review-form.tsx',
   'src/components/reviews/star-rating-input.tsx',
+  'src/app/(minimal)/login/page.tsx',
+  'src/components/auth/signup-form.tsx',
+  'src/components/auth/password-input.tsx',
 ]
-const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|yellow|amber|gray)-\d{2,3}(?:\/\d+)?\b/g
+const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|red|yellow|amber|gray)-\d{2,3}(?:\/\d+)?\b/g
 
 describe('status theme tokens', () => {
   for (const file of files) {
-    test(`${file} has no green-*, yellow-*, amber-* or gray-* utility classes`, () => {
+    test(`${file} has no green-*, red-*, yellow-*, amber-* or gray-* utility classes`, () => {
       const source = readFileSync(join(root, file), 'utf8')
       expect(source.match(hardcoded) ?? []).toEqual([])
     })
