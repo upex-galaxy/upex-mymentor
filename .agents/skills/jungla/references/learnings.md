@@ -51,3 +51,23 @@ Provisioning a worker worktree by copying the main `.env` was denied by a permis
 ## 2026-12-21 · Owner-approved merge arrives as an item answer plus a reply
 
 PR 6 and PR 7 sat in REVIEW_REQUIRED with only `edd/evidence` red (signer gap). One owner request to Aurora produced item 586; an early reply said Aurora ended its turn without an answer, which is not an approval. The real approval was the Owner event in `orca bot item show`, followed by Aurora merging with admin and replying with the SHAs. Next time: act only on the Owner event, then verify the SHAs are ancestors of origin/staging before commenting on Jira.
+
+## 2026-12-24 · A production deploy does not mean the crons run
+
+The release reached production and both routes answered 401 without the token, but Vercel had Cron Jobs disabled for the project, so nothing ran and the owner had been told otherwise. Next time: run `vercel crons ls` (from any folder after `vercel link`) before promising a scheduled job. Enabling is an owner call; the toggle is `PATCH /v1/projects/{id}/crons` with `{"enabled":true}`.
+
+## 2026-12-24 · Aurora's "ended its turn without answering" still creates the item
+
+Two requests returned that notice while the owner item existed and was later answered. Next time: run `orca bot item list --bot Aurora` before resending or posting elsewhere.
+
+## 2026-12-24 · Syncing an orphan story dirties the shared checkout
+
+`jira:sync-issues get` on a story with no epic wrote an untracked `.context/PBI/epics/_orphans/` folder, and removing it was denied by permissions. Next time: read such a story with `acli` or REST instead of syncing it.
+
+## 2026-12-25 · Capturing gh output can carry its stderr hint into a commit
+
+The shell helper merges stderr into stdout, and `gh pr view` prints a "wait for this pull request" hint there. A PR body read that way went into the squash commit of PR 12 with the hint in it, and pushed history stays as it is. Next time: read bodies with `2>/dev/null` and print the file before using it as a commit body.
+
+## 2026-12-25 · A cloud worker can push the branch and never open the PR
+
+The MYM-223 branch was pushed a minute after the launch and no PR appeared in almost two hours. Next time: at each wake-up check `git ls-remote --heads origin` as well as the PR list, and open the PR yourself when the branch is complete.

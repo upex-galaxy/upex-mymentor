@@ -51,16 +51,16 @@ const steps = [
     title: "4. Conéctate en vivo",
     description:
       "Únete a tu sesión de videollamada. Comparte pantalla, código y recibe feedback en tiempo real.",
-    color: "text-green-500",
-    bgColor: "bg-green-500/10",
+    color: "text-success",
+    bgColor: "bg-success/10",
   },
   {
     icon: Star,
     title: "5. Deja una reseña",
     description:
       "Califica tu experiencia y ayuda a otros estudiantes a encontrar los mejores mentores.",
-    color: "text-yellow-500",
-    bgColor: "bg-yellow-500/10",
+    color: "text-warning",
+    bgColor: "bg-warning/10",
   },
 ];
 
@@ -85,7 +85,7 @@ export default function HowItWorksPage() {
   return (
     <div data-testid="howItWorksPage">
         {/* Hero Section with Large Logo */}
-        <section data-testid="hero_section" className="relative py-20 overflow-hidden bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-50 dark:from-purple-950/20 dark:via-fuchsia-950/20 dark:to-violet-950/20">
+        <section data-testid="hero_section" className="relative py-20 overflow-hidden bg-gradient-to-br from-primary/5 via-accent/5 to-primary/10 dark:from-primary/10 dark:via-accent/10 dark:to-primary/20">
           <div className="container mx-auto px-4">
             <div className="flex flex-col items-center text-center">
               {/* Large Logo */}

@@ -106,13 +106,13 @@ function LoginForm() {
           {passwordResetSuccess && (
             <Alert
               data-testid="reset_success_alert"
-              className="border-green-500/50 bg-green-50 dark:bg-green-950/30"
+              className="border-success-border bg-success-soft"
             >
-              <CheckCircle className="h-4 w-4 text-green-600 dark:text-green-400" />
-              <AlertTitle className="text-green-700 dark:text-green-300 font-semibold">
+              <CheckCircle className="h-4 w-4 text-success" />
+              <AlertTitle className="text-success-foreground font-semibold">
                 Contraseña actualizada
               </AlertTitle>
-              <AlertDescription className="text-green-700 dark:text-green-300">
+              <AlertDescription className="text-success-foreground">
                 Tu contraseña ha sido cambiada. Inicia sesión con tu nueva
                 contraseña.
               </AlertDescription>

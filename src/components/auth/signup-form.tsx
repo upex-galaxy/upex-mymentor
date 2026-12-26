@@ -128,7 +128,7 @@ export function SignupForm({ defaultRole }: SignupFormProps) {
           className={errors.email ? 'border-destructive' : ''}
           {...register('email')}
         />
-        {errors.email && <p data-testid="email_error" className="text-xs text-red-500">{errors.email.message}</p>}
+        {errors.email && <p data-testid="email_error" className="text-xs text-destructive">{errors.email.message}</p>}
       </div>
 
       {/* Password Field */}
@@ -144,7 +144,7 @@ export function SignupForm({ defaultRole }: SignupFormProps) {
           error={errors.password?.message}
           {...register('password')}
         />
-        {errors.password && <p data-testid="password_error" className="text-xs text-red-500">{errors.password.message}</p>}
+        {errors.password && <p data-testid="password_error" className="text-xs text-destructive">{errors.password.message}</p>}
 
         {/* Password Strength Indicator */}
         {password && <PasswordStrengthIndicator password={password} className="mt-3" />}
