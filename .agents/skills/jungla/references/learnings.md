@@ -63,3 +63,11 @@ Two requests returned that notice while the owner item existed and was later ans
 ## 2026-12-24 · Syncing an orphan story dirties the shared checkout
 
 `jira:sync-issues get` on a story with no epic wrote an untracked `.context/PBI/epics/_orphans/` folder, and removing it was denied by permissions. Next time: read such a story with `acli` or REST instead of syncing it.
+
+## 2026-12-25 · Capturing gh output can carry its stderr hint into a commit
+
+The shell helper merges stderr into stdout, and `gh pr view` prints a "wait for this pull request" hint there. A PR body read that way went into the squash commit of PR 12 with the hint in it, and pushed history stays as it is. Next time: read bodies with `2>/dev/null` and print the file before using it as a commit body.
+
+## 2026-12-25 · A cloud worker can push the branch and never open the PR
+
+The MYM-223 branch was pushed a minute after the launch and no PR appeared in almost two hours. Next time: at each wake-up check `git ls-remote --heads origin` as well as the PR list, and open the PR yourself when the branch is complete.
