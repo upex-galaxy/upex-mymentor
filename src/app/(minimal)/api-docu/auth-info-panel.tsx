@@ -34,7 +34,7 @@ export function AuthInfoPanel({ apiType }: AuthInfoPanelProps) {
       title="Copy to clipboard"
     >
       {copiedItem === itemId ? (
-        <Check className="h-3 w-3 text-green-500" />
+        <Check className="h-3 w-3 text-success" />
       ) : (
         <Copy className="h-3 w-3 text-muted-foreground" />
       )}
@@ -51,9 +51,9 @@ export function AuthInfoPanel({ apiType }: AuthInfoPanelProps) {
         >
           <div className="flex items-center gap-2">
             {isNextJs ? (
-              <Cookie className="h-4 w-4 text-blue-500" />
+              <Cookie className="h-4 w-4 text-primary" />
             ) : (
-              <Key className="h-4 w-4 text-green-500" />
+              <Key className="h-4 w-4 text-success" />
             )}
             <span className="font-medium">
               {isNextJs ? "Cookie & Bearer Token Authentication" : "API Key + JWT Authentication"}
@@ -76,7 +76,7 @@ export function AuthInfoPanel({ apiType }: AuthInfoPanelProps) {
                 {/* Authentication Flow Diagram */}
                 <div className="bg-background border rounded-lg p-4">
                   <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                    <Terminal className="h-4 w-4 text-purple-500" />
+                    <Terminal className="h-4 w-4 text-primary" />
                     Bearer Token Authentication Flow (Postman/Insomnia/curl)
                   </h4>
                   <pre className="text-xs bg-muted p-3 rounded overflow-x-auto">
@@ -105,7 +105,7 @@ export function AuthInfoPanel({ apiType }: AuthInfoPanelProps) {
                   {/* Step 1: Get Token */}
                   <div className="bg-background border rounded-lg p-4">
                     <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                      <span className="bg-purple-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">1</span>
+                      <span className="bg-primary text-primary-foreground rounded-full w-5 h-5 flex items-center justify-center text-xs">1</span>
                       Get Bearer Token
                     </h4>
                     <p className="text-xs text-muted-foreground mb-3">
@@ -157,7 +157,7 @@ export function AuthInfoPanel({ apiType }: AuthInfoPanelProps) {
                   {/* Step 2: Use Token */}
                   <div className="bg-background border rounded-lg p-4">
                     <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                      <span className="bg-purple-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">2</span>
+                      <span className="bg-primary text-primary-foreground rounded-full w-5 h-5 flex items-center justify-center text-xs">2</span>
                       Use Bearer Token
                     </h4>
                     <p className="text-xs text-muted-foreground mb-3">
@@ -175,10 +175,10 @@ export function AuthInfoPanel({ apiType }: AuthInfoPanelProps) {
                         </div>
                       </div>
 
-                      <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded p-2 mt-3">
-                        <p className="text-amber-700 dark:text-amber-400">
+                      <div className="bg-warning-soft border border-warning-border rounded p-2 mt-3">
+                        <p className="text-warning-foreground">
                           <strong>Note:</strong> Token expires in 1 hour (3600s).
-                          Use <code className="bg-amber-100 dark:bg-amber-900 px-1 rounded">refresh_token</code> with <code className="bg-amber-100 dark:bg-amber-900 px-1 rounded">grant_type=refresh_token</code> to renew.
+                          Use <code className="bg-warning-muted px-1 rounded">refresh_token</code> with <code className="bg-warning-muted px-1 rounded">grant_type=refresh_token</code> to renew.
                         </p>
                       </div>
                     </div>
@@ -188,7 +188,7 @@ export function AuthInfoPanel({ apiType }: AuthInfoPanelProps) {
                 {/* cURL Example */}
                 <div className="bg-background border rounded-lg p-4">
                   <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                    <Terminal className="h-4 w-4 text-green-500" />
+                    <Terminal className="h-4 w-4 text-success" />
                     cURL Example
                   </h4>
                   <div className="flex items-start">
@@ -221,7 +221,7 @@ curl "http://localhost:3000/api/users/me/communication-channels" \\
                 {/* Supported Endpoints */}
                 <div className="bg-background border rounded-lg p-4">
                   <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                    <Key className="h-4 w-4 text-blue-500" />
+                    <Key className="h-4 w-4 text-primary" />
                     Bearer Token Supported Endpoints
                   </h4>
                   <div className="grid md:grid-cols-2 gap-2 text-xs">
@@ -254,7 +254,7 @@ curl "http://localhost:3000/api/users/me/communication-channels" \\
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="bg-background border rounded-lg p-4">
                     <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                      <Cookie className="h-4 w-4 text-blue-500" />
+                      <Cookie className="h-4 w-4 text-primary" />
                       Browser (Cookie Auth)
                     </h4>
                     <p className="text-xs text-muted-foreground mb-2">
@@ -266,7 +266,7 @@ curl "http://localhost:3000/api/users/me/communication-channels" \\
                   </div>
                   <div className="bg-background border rounded-lg p-4">
                     <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                      <Key className="h-4 w-4 text-amber-500" />
+                      <Key className="h-4 w-4 text-warning" />
                       Special Endpoints
                     </h4>
                     <div className="text-xs text-muted-foreground space-y-1">
@@ -282,7 +282,7 @@ curl "http://localhost:3000/api/users/me/communication-channels" \\
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="bg-background border rounded-lg p-4">
                     <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                      <Key className="h-4 w-4 text-green-500" />
+                      <Key className="h-4 w-4 text-success" />
                       Required Headers
                     </h4>
                     <div className="text-xs space-y-2">
@@ -302,7 +302,7 @@ curl "http://localhost:3000/api/users/me/communication-channels" \\
                   </div>
                   <div className="bg-background border rounded-lg p-4">
                     <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                      <FileText className="h-4 w-4 text-purple-500" />
+                      <FileText className="h-4 w-4 text-primary" />
                       Getting the JWT
                     </h4>
                     <p className="text-xs text-muted-foreground">

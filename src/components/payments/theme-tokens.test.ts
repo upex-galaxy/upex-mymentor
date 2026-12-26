@@ -21,6 +21,7 @@ const files = [
   'src/components/auth/signup-form.tsx',
   'src/components/auth/password-input.tsx',
   'src/app/(main)/how-it-works/page.tsx',
+  'src/app/(minimal)/api-docu/auth-info-panel.tsx',
 ]
 const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|red|yellow|amber|gray)-\d{2,3}(?:\/\d+)?\b/g
 
