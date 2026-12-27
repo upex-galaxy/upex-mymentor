@@ -1,13 +1,33 @@
 import { beforeEach, afterEach, describe, expect, mock, test } from 'bun:test'
 import { NextRequest } from 'next/server'
 
-const updateIn = mock(async () => ({ error: null }))
-const update = mock(() => ({ in: updateIn }))
-const eq = mock(async () => ({
-  data: [{ id: 'b1', created_at: '2020-01-01T00:00:00Z', session_date: '2020-01-02T00:00:00Z' }],
-  error: null,
-}))
-const select = mock(() => ({ eq }))
+const PENDING = [{ id: 'b1', created_at: '2020-01-01T00:00:00Z', session_date: '2020-01-02T00:00:00Z' }]
+const DUE = [{ id: 'c1', session_date: '2020-01-01T00:00:00Z', duration_minutes: 60 }]
+
+let pendingResult: { data: unknown; error: { message: string } | null }
+let dueResult: { data: unknown; error: { message: string } | null }
+let completeUpdateResult: { data: unknown; error: { message: string } | null }
+
+const cancelIn = mock(async (_col: string, _ids: string[]) => ({ error: null }))
+const cancelUpdate = mock((_payload: unknown) => ({ in: cancelIn }))
+const completeSelect = mock(async () => completeUpdateResult)
+const completeEq = mock(() => ({ select: completeSelect }))
+const completeIn = mock((_col: string, _ids: string[]) => ({ eq: completeEq }))
+const completeUpdate = mock((_payload: unknown) => ({ in: completeIn }))
+
+const select = mock((columns: string) => {
+  if (columns.includes('transactions')) {
+    const builder = {
+      eq: () => builder,
+      lt: async () => dueResult,
+    }
+    return builder
+  }
+  return { eq: async () => pendingResult }
+})
+const update = mock((payload: { status: string }) =>
+  payload.status === 'completed' ? completeUpdate(payload) : cancelUpdate(payload)
+)
 const from = mock(() => ({ select, update }))
 const createClient = mock(() => ({ from }))
 
@@ -33,7 +53,10 @@ beforeEach(() => {
   env.NODE_ENV = 'production'
   env.NEXT_PUBLIC_SUPABASE_URL = 'http://supabase.test'
   env.SUPABASE_SERVICE_ROLE_KEY = 'service-key'
-  for (const m of [updateIn, update, eq, select, from, createClient]) m.mockClear()
+  pendingResult = { data: PENDING, error: null }
+  dueResult = { data: DUE, error: null }
+  completeUpdateResult = { data: [{ id: 'c1' }], error: null }
+  for (const m of [cancelIn, cancelUpdate, completeSelect, completeEq, completeIn, completeUpdate, update, select, from, createClient]) m.mockClear()
 })
 
 afterEach(() => {
@@ -65,16 +88,44 @@ describe('cleanup-bookings cron', () => {
     expect(createClient).not.toHaveBeenCalled()
   })
 
-  test('GET with the right secret runs the cleanup', async () => {
+  test('GET with the right secret cancels abandoned bookings and completes past sessions', async () => {
     const res = await GET(request('GET', 'Bearer test-secret'))
+    const body = await res.json()
     expect(res.status).toBe(200)
-    expect(update).toHaveBeenCalledTimes(1)
-    expect(updateIn).toHaveBeenCalledWith('id', ['b1'])
+    expect(cancelUpdate).toHaveBeenCalledTimes(1)
+    expect(cancelIn).toHaveBeenCalledWith('id', ['b1'])
+    expect(completeIn).toHaveBeenCalledWith('id', ['c1'])
+    expect(completeEq).toHaveBeenCalledWith('status', 'confirmed')
+    expect(body.summary.total_cleaned).toBe(1)
+    expect(body.summary.completed_count).toBe(1)
   })
 
-  test('POST with the right secret still runs the cleanup', async () => {
+  test('POST with the right secret still runs both jobs', async () => {
     const res = await POST(request('POST', 'Bearer test-secret'))
     expect(res.status).toBe(200)
-    expect(update).toHaveBeenCalledTimes(1)
+    expect(cancelUpdate).toHaveBeenCalledTimes(1)
+    expect(completeUpdate).toHaveBeenCalledTimes(1)
+  })
+
+  test('a failure cancelling bookings does not stop the completion job', async () => {
+    pendingResult = { data: null, error: { message: 'pending boom' } }
+    const res = await GET(request('GET', 'Bearer test-secret'))
+    const body = await res.json()
+    expect(res.status).toBe(500)
+    expect(body.success).toBe(false)
+    expect(body.summary.completed_count).toBe(1)
+    expect(body.summary.errors).toEqual(['Fetch error: pending boom'])
+    expect(completeUpdate).toHaveBeenCalledTimes(1)
+  })
+
+  test('a failure completing sessions does not hide the cancelled bookings', async () => {
+    dueResult = { data: null, error: { message: 'due boom' } }
+    const res = await GET(request('GET', 'Bearer test-secret'))
+    const body = await res.json()
+    expect(res.status).toBe(500)
+    expect(body.success).toBe(false)
+    expect(body.summary.total_cleaned).toBe(1)
+    expect(body.summary.errors).toEqual(['Fetch error: due boom'])
+    expect(cancelUpdate).toHaveBeenCalledTimes(1)
   })
 })
