@@ -22,6 +22,8 @@ const files = [
   'src/components/auth/password-input.tsx',
   'src/app/(main)/how-it-works/page.tsx',
   'src/app/(minimal)/api-docu/auth-info-panel.tsx',
+  'src/app/(main)/dashboard/messages/page.tsx',
+  'src/components/messaging/message-composer-modal.tsx',
 ]
 const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|red|yellow|amber|gray)-\d{2,3}(?:\/\d+)?\b/g
 
