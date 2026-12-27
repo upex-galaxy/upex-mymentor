@@ -2,6 +2,7 @@
  * System API Schemas
  *
  * GET, POST /api/cron/process-payouts - Process pending payouts (cron job)
+ * GET, POST /api/cron/cleanup-bookings - Cancel abandoned bookings and complete past sessions (cron job)
  * POST /api/email/booking-confirmation - Send booking confirmation email
  * POST /api/testing/trigger-confirmation - Trigger email for testing
  */
@@ -81,6 +82,35 @@ export const TriggerConfirmationRequestSchema = z.object({
 }).openapi('TriggerConfirmationRequest')
 
 // ============================================================================
+// Booking Cleanup Schemas
+// ============================================================================
+
+export const CleanupBookingsSummarySchema = z.object({
+  started_at: TimestampSchema,
+  completed_at: TimestampSchema,
+  total_cleaned: z.number().int().openapi({
+    description: 'Abandoned pending_payment bookings cancelled in this run',
+  }),
+  expired_24h_count: z.number().int().openapi({
+    description: 'Cancelled because they were created more than 24 hours ago',
+  }),
+  session_passed_count: z.number().int().openapi({
+    description: 'Cancelled because the session date had already passed',
+  }),
+  completed_count: z.number().int().openapi({
+    description: 'Confirmed, paid bookings moved to completed in this run',
+  }),
+  errors: z.array(z.string()).optional().openapi({
+    description: 'Failures of either job (present only when something failed)',
+  }),
+}).openapi('CleanupBookingsSummary')
+
+export const CleanupBookingsResponseSchema = z.object({
+  success: z.boolean(),
+  summary: CleanupBookingsSummarySchema,
+}).openapi('CleanupBookingsResponse')
+
+// ============================================================================
 // Register Paths
 // ============================================================================
 
@@ -133,6 +163,61 @@ Can be called manually for testing with the correct CRON_SECRET.
         content: {
           'application/json': {
             schema: ErrorResponseSchema,
+          },
+        },
+      },
+    },
+  })
+}
+
+// GET, POST /api/cron/cleanup-bookings
+for (const method of ['get', 'post'] as const) {
+  registry.registerPath({
+    method,
+    path: '/cron/cleanup-bookings',
+    summary: 'Clean up bookings and complete past sessions',
+    description: `
+Hourly maintenance of booking lifecycle.
+
+**Schedule:**
+Called hourly by Vercel Cron with GET. POST runs the same job.
+
+**Job 1: cancel abandoned bookings**
+Cancels \`pending_payment\` bookings created more than 24 hours ago or whose session date has passed.
+
+**Job 2: complete past sessions**
+Sets \`status = completed\` and \`completed_at = now\` on \`confirmed\` bookings that have a succeeded transaction and whose end (\`session_date + duration_minutes\`) is more than 24 hours in the past. Already completed bookings are not touched again. Payouts run 24 hours after \`completed_at\`.
+
+**Failure isolation:**
+The jobs are independent: if one fails the other still runs, the response is 500 and \`summary.errors\` lists the failures.
+
+**Requirements:**
+- Must be authenticated with CRON_SECRET bearer token
+    `.trim(),
+    tags: ['System'],
+    security: [{ cronAuth: [] }],
+    responses: {
+      200: {
+        description: 'Both jobs completed',
+        content: {
+          'application/json': {
+            schema: CleanupBookingsResponseSchema,
+          },
+        },
+      },
+      401: {
+        description: 'Unauthorized - invalid or missing CRON_SECRET',
+        content: {
+          'application/json': {
+            schema: ErrorResponseSchema,
+          },
+        },
+      },
+      500: {
+        description: 'One or both jobs failed',
+        content: {
+          'application/json': {
+            schema: CleanupBookingsResponseSchema,
           },
         },
       },

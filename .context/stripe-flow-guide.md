@@ -328,16 +328,19 @@ if (!stripeAccount.payouts_enabled) {
 
 ## Cron Jobs
 
-### Cleanup de Bookings Abandonados
+### Cleanup de Bookings y Completado de Sesiones
 
 ```
 Schedule: 0 * * * * (cada hora)
 Endpoint: /api/cron/cleanup-bookings
 ```
 
-Cancela bookings en `pending_payment` que:
-- Fueron creados hace más de 24 horas, O
-- La fecha de sesión ya pasó
+Corre dos jobs independientes (si uno falla, el otro igual corre):
+
+1. Cancela bookings en `pending_payment` que:
+   - Fueron creados hace más de 24 horas, O
+   - La fecha de sesión ya pasó
+2. Completa bookings en `confirmed` con una transacción `succeeded` cuyo fin (`session_date + duration_minutes`) fue hace más de 24 horas: `status = completed` y `completed_at = now`. Los ya completados no se tocan.
 
 ### Payout a Mentores
 
@@ -346,7 +349,7 @@ Schedule: 0 0 * * * (diario a medianoche UTC)
 Endpoint: /api/cron/process-payouts
 ```
 
-Procesa pagos a mentores para sesiones completadas hace más de 24 horas.
+Procesa pagos a mentores para sesiones completadas hace más de 24 horas (`completed_at`), es decir, unas 48 horas después del fin de la sesión.
 
 ---
 
