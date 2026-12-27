@@ -87,8 +87,8 @@ export function MessageComposerModal({
             data-testid="success_message"
             className="flex flex-col items-center justify-center py-8 space-y-3"
           >
-            <CheckCircle className="h-12 w-12 text-green-500" />
-            <p className="text-lg font-medium text-green-600">
+            <CheckCircle className="h-12 w-12 text-success" />
+            <p className="text-lg font-medium text-success">
               Mensaje enviado exitosamente
             </p>
           </div>
@@ -116,7 +116,7 @@ export function MessageComposerModal({
                         ? 'text-muted-foreground'
                         : charCount > MAX_MESSAGE_LENGTH
                           ? 'text-destructive'
-                          : 'text-green-600'
+                          : 'text-success'
                     }
                   >
                     {charCount}/{MAX_MESSAGE_LENGTH} caracteres

@@ -18,6 +18,8 @@ orca orchestration send --to bot:Aurora --type question \
 
 ## Read the answer
 
+- A notice that Aurora ended its turn without answering does not mean the request was lost: run `orca bot item list --bot Aurora` before resending or posting elsewhere.
+
 - Read it yourself: `orca bot item show <n>`. The approval is an answer shown as the owner's (Owner), equal to an approval in Slack.
 - Aurora's summary alone is not enough. If you cannot read the item, say so and do not execute.
 - No answer, no permission. An irreversible step still needs the owner to have accepted its consequence, so state it in the body.

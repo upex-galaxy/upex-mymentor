@@ -71,3 +71,11 @@ The shell helper merges stderr into stdout, and `gh pr view` prints a "wait for 
 ## 2026-12-25 · A cloud worker can push the branch and never open the PR
 
 The MYM-223 branch was pushed a minute after the launch and no PR appeared in almost two hours. Next time: at each wake-up check `git ls-remote --heads origin` as well as the PR list, and open the PR yourself when the branch is complete.
+
+## 2026-12-26 · Aurora's unanswered notice, confirmed again (promoted)
+
+The notice arrived for the promotion request while the owner item already existed; the owner approved it minutes later and Aurora sent the answer. Moved to `owner-requests.md`.
+
+## 2026-12-26 · /api-docu answers 404 in production on purpose
+
+The page calls `notFound()` when `VERCEL_ENV` is production. Next time: verify API docs changes on staging, and do not read that 404 as a broken release.
