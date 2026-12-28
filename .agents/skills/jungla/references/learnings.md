@@ -79,3 +79,7 @@ The notice arrived for the promotion request while the owner item already existe
 ## 2026-12-26 · /api-docu answers 404 in production on purpose
 
 The page calls `notFound()` when `VERCEL_ENV` is production. Next time: verify API docs changes on staging, and do not read that 404 as a broken release.
+
+## 2026-12-27 · The skill and project.yaml disagree on product decisions
+
+`SKILL.md` says product questions are the Jungla's to decide (`decision_authority.product: decide`), while `.agents/project.yaml` declares `escalate`. The MYM-210 completion rule touched payouts, so it went to the owner through `bot:Aurora` and was answered within minutes. Next time: anything that moves money goes to the owner whatever the key says, and the owners should settle which of the two is right.
