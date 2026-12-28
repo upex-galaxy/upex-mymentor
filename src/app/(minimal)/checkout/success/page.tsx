@@ -70,8 +70,8 @@ export default async function CheckoutSuccessPage({ searchParams }: CheckoutSucc
     <main className="min-h-screen bg-background flex items-center justify-center p-4">
       <Card data-testid="checkoutSuccessCard" className="w-full max-w-md text-center">
         <CardHeader className="pb-4">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-            <CheckCircle className="h-10 w-10 text-green-600" />
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-success-muted">
+            <CheckCircle className="h-10 w-10 text-success" />
           </div>
           <CardTitle className="text-2xl" data-testid="success_title">
             {CHECKOUT_MESSAGES.success.title}

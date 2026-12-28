@@ -43,8 +43,8 @@ export default async function CheckoutCancelPage({ searchParams }: CheckoutCance
     <main className="min-h-screen bg-background flex items-center justify-center p-4">
       <Card data-testid="checkoutCancelCard" className="w-full max-w-md text-center">
         <CardHeader className="pb-4">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-yellow-100">
-            <XCircle className="h-10 w-10 text-yellow-600" />
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-warning-muted">
+            <XCircle className="h-10 w-10 text-warning" />
           </div>
           <CardTitle className="text-2xl" data-testid="cancel_title">
             {CHECKOUT_MESSAGES.cancel.title}
