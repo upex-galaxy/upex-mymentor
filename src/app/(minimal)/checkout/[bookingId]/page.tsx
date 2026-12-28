@@ -88,7 +88,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
     return (
       <div data-testid="checkout_status_state" className="min-h-screen flex items-center justify-center p-4">
         <div className="text-center space-y-4">
-          <AlertCircle className={`h-12 w-12 mx-auto ${isConfirmed ? 'text-green-500' : 'text-destructive'}`} />
+          <AlertCircle className={`h-12 w-12 mx-auto ${isConfirmed ? 'text-success' : 'text-destructive'}`} />
           <h1 data-testid="error_title" className="text-2xl font-bold">
             {isConfirmed ? 'Already Paid' : 'Payment Not Available'}
           </h1>
@@ -117,7 +117,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
     return (
       <div data-testid="checkout_mentor_unavailable_state" className="min-h-screen flex items-center justify-center p-4">
         <div className="text-center space-y-4">
-          <AlertCircle className="h-12 w-12 text-yellow-500 mx-auto" />
+          <AlertCircle className="h-12 w-12 text-warning mx-auto" />
           <h1 data-testid="error_title" className="text-2xl font-bold">Payment Not Available</h1>
           <p data-testid="error_description" className="text-muted-foreground">{CHECKOUT_MESSAGES.error.mentor_not_connected}</p>
           <Button asChild variant="outline" data-testid="browse_mentors_button">

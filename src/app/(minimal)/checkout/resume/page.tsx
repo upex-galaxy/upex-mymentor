@@ -88,7 +88,7 @@ export default async function CheckoutResumePage({ searchParams }: CheckoutResum
     return (
       <div data-testid="checkoutResumePage" className="min-h-screen flex items-center justify-center p-4">
         <div className="text-center space-y-4">
-          <AlertCircle className="h-12 w-12 text-amber-500 mx-auto" />
+          <AlertCircle className="h-12 w-12 text-warning mx-auto" />
           <h1 data-testid="error_title" className="text-2xl font-bold">Pago no disponible</h1>
           <p data-testid="error_description" className="text-muted-foreground">
             Esta reserva no requiere pago. Estado actual: {booking.status}

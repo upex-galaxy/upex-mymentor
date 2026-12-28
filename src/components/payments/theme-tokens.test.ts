@@ -24,6 +24,10 @@ const files = [
   'src/app/(minimal)/api-docu/auth-info-panel.tsx',
   'src/app/(main)/dashboard/messages/page.tsx',
   'src/components/messaging/message-composer-modal.tsx',
+  'src/app/(minimal)/checkout/[bookingId]/page.tsx',
+  'src/app/(minimal)/checkout/cancel/page.tsx',
+  'src/app/(minimal)/checkout/resume/page.tsx',
+  'src/app/(minimal)/checkout/success/page.tsx',
 ]
 const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|red|yellow|amber|gray)-\d{2,3}(?:\/\d+)?\b/g
 
