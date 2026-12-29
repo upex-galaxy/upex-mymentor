@@ -102,7 +102,7 @@ export default async function MentorProfilePage({
   return (
     <div data-testid="mentorDetailPage">
         {/* Hero Section */}
-        <div data-testid="profile_hero" className="bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-50 dark:from-purple-900/40 dark:via-fuchsia-900/20 dark:to-violet-900/40 py-12">
+        <div data-testid="profile_hero" className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent py-12">
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row gap-8 items-start">
               {/* Avatar */}
@@ -126,11 +126,11 @@ export default async function MentorProfilePage({
 
               {/* Info */}
               <div className="flex-1">
-                <h1 data-testid="name_text" className="text-4xl font-bold mb-2 text-gray-900 dark:text-white">{mentor.name}</h1>
+                <h1 data-testid="name_text" className="text-4xl font-bold mb-2 text-foreground">{mentor.name}</h1>
 
                 <div className="flex flex-wrap items-center gap-4 mb-4">
                   <div data-testid="rating_display" className="flex items-center text-lg">
-                    <Star className="h-5 w-5 fill-yellow-400 text-yellow-400 mr-1" />
+                    <Star className="h-5 w-5 fill-rating text-rating mr-1" />
                     <span className="font-bold mr-1">
                       {profile.averageRating}
                     </span>
@@ -147,7 +147,7 @@ export default async function MentorProfilePage({
                   )}
 
                   {profile.isVerified && (
-                    <Badge data-testid="verified_badge" className="bg-green-600">✓ Verificado</Badge>
+                    <Badge data-testid="verified_badge" className="bg-success text-primary-foreground hover:bg-success">✓ Verificado</Badge>
                   )}
                 </div>
 

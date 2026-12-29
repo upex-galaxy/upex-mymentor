@@ -28,14 +28,36 @@ const files = [
   'src/app/(minimal)/checkout/cancel/page.tsx',
   'src/app/(minimal)/checkout/resume/page.tsx',
   'src/app/(minimal)/checkout/success/page.tsx',
+  'src/app/not-found.tsx',
+  'src/app/(main)/students/[id]/not-found.tsx',
+  'src/app/(main)/mentors/[id]/not-found.tsx',
+  'src/app/(main)/mentors/[id]/page.tsx',
+  'src/app/(main)/mentors/[id]/book/page.tsx',
+]
+const brandFiles = [
+  'src/app/not-found.tsx',
+  'src/app/(main)/students/[id]/not-found.tsx',
+  'src/app/(main)/mentors/[id]/not-found.tsx',
+  'src/app/(main)/mentors/[id]/page.tsx',
+  'src/app/(main)/mentors/[id]/book/page.tsx',
 ]
 const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|red|yellow|amber|gray)-\d{2,3}(?:\/\d+)?\b/g
+const brandPalette = /\b(?:[a-z-]+:)*[a-z-]+-(?:purple|fuchsia|violet|blue|indigo)-\d{2,3}(?:\/\d+)?\b/g
 
 describe('status theme tokens', () => {
   for (const file of files) {
     test(`${file} has no green-*, red-*, yellow-*, amber-* or gray-* utility classes`, () => {
       const source = readFileSync(join(root, file), 'utf8')
       expect(source.match(hardcoded) ?? []).toEqual([])
+    })
+  }
+})
+
+describe('brand palette theme tokens', () => {
+  for (const file of brandFiles) {
+    test(`${file} has no purple-*, fuchsia-*, violet-*, blue-* or indigo-* utility classes`, () => {
+      const source = readFileSync(join(root, file), 'utf8')
+      expect(source.match(brandPalette) ?? []).toEqual([])
     })
   }
 })
