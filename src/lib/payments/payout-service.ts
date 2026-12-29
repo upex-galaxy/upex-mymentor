@@ -89,40 +89,32 @@ export async function findEligiblePayouts(): Promise<EligiblePayout[]> {
     return []
   }
 
-  // Get all transaction IDs that are already paid out
-  const transactionIds = data
-    .map((b) => (b.transactions as unknown as { id: string }[])?.[0]?.id)
-    .filter(Boolean)
+  const transactionIds = data.map((b) => b.transactions.id)
 
-  const { data: existingPayoutItems } = await supabase
+  const { data: existingPayoutItems, error: payoutItemsError } = await supabase
     .from('payout_items')
     .select('transaction_id')
     .in('transaction_id', transactionIds)
+
+  if (payoutItemsError) {
+    console.error('[PayoutService] Error reading payout_items:', payoutItemsError)
+    throw payoutItemsError
+  }
 
   const paidOutTransactionIds = new Set(
     existingPayoutItems?.map((pi) => pi.transaction_id) ?? []
   )
 
-  // Filter and transform to EligiblePayout
   const eligible: EligiblePayout[] = []
 
   for (const booking of data) {
-    const transaction = (booking.transactions as unknown as { id: string; net_amount: number; status: string }[])?.[0]
+    const transaction = booking.transactions
 
-    if (!transaction) continue
-
-    // Skip if already paid out
     if (paidOutTransactionIds.has(transaction.id)) continue
 
-    // Get stripe account info
-    const profile = booking.profiles as unknown as {
-      stripe_accounts: { stripe_account_id: string; payouts_enabled: boolean | null }[] | null
-    } | null
-
-    const stripeAccount = profile?.stripe_accounts?.[0]
+    const stripeAccount = booking.profiles?.stripe_accounts
 
     if (!stripeAccount) {
-      // No Stripe account - will be handled as failure
       eligible.push({
         booking_id: booking.id,
         transaction_id: transaction.id,
@@ -208,6 +200,8 @@ export async function processPayout(
         transaction_id: eligible.transaction_id,
         mentor_id: eligible.mentor_id,
       },
+    }, {
+      idempotencyKey: `payout-transfer-${eligible.transaction_id}`,
     })
 
     // Create payout record
@@ -318,23 +312,7 @@ export async function processPayouts(): Promise<PayoutJobSummary> {
 
   console.log(`[PayoutService] Starting payout job at ${startedAt}`)
 
-  // Find eligible payouts
-  let eligiblePayouts: EligiblePayout[]
-  try {
-    eligiblePayouts = await findEligiblePayouts()
-  } catch (error) {
-    console.error('[PayoutService] Failed to find eligible payouts:', error)
-    return {
-      started_at: startedAt,
-      completed_at: new Date().toISOString(),
-      eligible_count: 0,
-      processed_count: 0,
-      success_count: 0,
-      failed_count: 0,
-      skipped_count: 0,
-      results: [],
-    }
-  }
+  const eligiblePayouts = await findEligiblePayouts()
 
   console.log(`[PayoutService] Found ${eligiblePayouts.length} eligible payouts`)
 
