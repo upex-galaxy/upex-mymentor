@@ -28,14 +28,50 @@ const files = [
   'src/app/(minimal)/checkout/cancel/page.tsx',
   'src/app/(minimal)/checkout/resume/page.tsx',
   'src/app/(minimal)/checkout/success/page.tsx',
+  'src/app/not-found.tsx',
+  'src/app/(main)/students/[id]/not-found.tsx',
+  'src/app/(main)/mentors/[id]/not-found.tsx',
+  'src/app/(main)/mentors/[id]/page.tsx',
+  'src/app/(main)/mentors/[id]/book/page.tsx',
+  'src/app/(main)/dashboard/page.tsx',
+  'src/app/(main)/dashboard/sessions/page.tsx',
+  'src/app/(main)/dashboard/payouts/page.tsx',
+  'src/app/(main)/dashboard/settings/communication/page.tsx',
+  'src/app/(main)/dashboard/mentor/availability/page.tsx',
+  'src/components/sessions/session-card.tsx',
+  'src/components/settings/communication-preferences.tsx',
+]
+const brandFiles = [
+  'src/app/not-found.tsx',
+  'src/app/(main)/students/[id]/not-found.tsx',
+  'src/app/(main)/mentors/[id]/not-found.tsx',
+  'src/app/(main)/mentors/[id]/page.tsx',
+  'src/app/(main)/mentors/[id]/book/page.tsx',
+  'src/app/(main)/dashboard/page.tsx',
+  'src/app/(main)/dashboard/sessions/page.tsx',
+  'src/app/(main)/dashboard/payouts/page.tsx',
+  'src/app/(main)/dashboard/settings/communication/page.tsx',
+  'src/app/(main)/dashboard/mentor/availability/page.tsx',
+  'src/components/sessions/session-card.tsx',
+  'src/components/settings/communication-preferences.tsx',
 ]
 const hardcoded = /\b(?:[a-z-]+:)*[a-z-]+-(?:green|red|yellow|amber|gray)-\d{2,3}(?:\/\d+)?\b/g
+const brandPalette = /\b(?:[a-z-]+:)*[a-z-]+-(?:purple|fuchsia|violet|blue|indigo)-\d{2,3}(?:\/\d+)?\b/g
 
 describe('status theme tokens', () => {
   for (const file of files) {
     test(`${file} has no green-*, red-*, yellow-*, amber-* or gray-* utility classes`, () => {
       const source = readFileSync(join(root, file), 'utf8')
       expect(source.match(hardcoded) ?? []).toEqual([])
+    })
+  }
+})
+
+describe('brand palette theme tokens', () => {
+  for (const file of brandFiles) {
+    test(`${file} has no purple-*, fuchsia-*, violet-*, blue-* or indigo-* utility classes`, () => {
+      const source = readFileSync(join(root, file), 'utf8')
+      expect(source.match(brandPalette) ?? []).toEqual([])
     })
   }
 })
