@@ -369,7 +369,7 @@ export function CommunicationPreferences() {
           {/* Messages */}
           <div className="space-y-3 mb-6">
             {enabledCount === 0 && (
-              <div data-testid="no_channels_warning" className="flex items-center gap-2 p-3 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-500">
+              <div data-testid="no_channels_warning" className="flex items-center gap-2 p-3 rounded-lg bg-warning-soft text-warning-foreground">
                 <AlertCircle className="h-5 w-5 flex-shrink-0" />
                 <span className="text-sm font-medium">
                   Selecciona al menos un canal para que tus mentees puedan reservar sesiones.
@@ -385,7 +385,7 @@ export function CommunicationPreferences() {
             )}
 
             {success && (
-              <div data-testid="success_message" className="flex items-center gap-2 p-3 rounded-lg bg-green-500/10 text-green-600 dark:text-green-500">
+              <div data-testid="success_message" className="flex items-center gap-2 p-3 rounded-lg bg-success-soft text-success-foreground">
                 <CheckCircle className="h-5 w-5 flex-shrink-0" />
                 <span className="text-sm font-medium">Preferencias guardadas correctamente.</span>
               </div>

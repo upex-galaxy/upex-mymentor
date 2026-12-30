@@ -43,10 +43,10 @@ export default async function MentorAvailabilityPage() {
   return (
     <div data-testid="mentor_availability_page" className="bg-muted/30">
         {/* Header */}
-        <div className="bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-50 dark:from-purple-900/40 dark:via-fuchsia-900/20 dark:to-violet-900/40 py-8">
+        <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent py-8">
           <div className="container mx-auto px-4">
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Disponibilidad</h1>
-            <p className="text-gray-600 dark:text-gray-300 mt-1">
+            <h1 className="text-3xl font-bold text-foreground">Disponibilidad</h1>
+            <p className="text-muted-foreground mt-1">
               Configura los horarios en los que estás disponible para sesiones de mentoría
             </p>
           </div>
