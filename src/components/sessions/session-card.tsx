@@ -49,7 +49,7 @@ interface SessionCardProps {
 
 // Status badge configuration
 const statusConfig: Record<SessionDisplayStatus, { label: string; variant: 'default' | 'secondary' | 'outline' | 'destructive'; className?: string }> = {
-  pending_payment: { label: 'Pendiente de pago', variant: 'outline', className: 'border-amber-500 text-amber-600 bg-amber-50 dark:bg-amber-950/20' },
+  pending_payment: { label: 'Pendiente de pago', variant: 'outline', className: 'border-warning-border text-warning-foreground bg-warning-soft' },
   upcoming: { label: 'Próxima', variant: 'secondary' },
   joinable: { label: 'Unirse ahora', variant: 'default' },
   in_progress: { label: 'En curso', variant: 'default' },
@@ -222,7 +222,7 @@ export function SessionCard({
             <Button
               asChild
               variant="default"
-              className="bg-amber-500 hover:bg-amber-600 text-white"
+              className="bg-warning hover:bg-warning/90 text-primary-foreground"
               data-testid="complete_payment_button"
             >
               <Link href={`/checkout/resume?booking_id=${booking.id}`}>
@@ -235,7 +235,7 @@ export function SessionCard({
 
         {/* Pending Payment Info - for mentor */}
         {displayStatus === 'pending_payment' && isMentor && (
-          <div className="pt-2 text-sm text-amber-600 dark:text-amber-500">
+          <div className="pt-2 text-sm text-warning-foreground">
             El estudiante aún no ha completado el pago
           </div>
         )}
