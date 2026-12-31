@@ -38,7 +38,7 @@ export default async function ProfileEditPage() {
   const isMentor = profile.role === 'mentor'
 
   return (
-    <div data-testid="editProfilePage" className="min-h-screen bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-50 dark:from-purple-900/40 dark:via-fuchsia-900/20 dark:to-violet-900/40">
+    <div data-testid="editProfilePage" className="min-h-screen bg-gradient-to-br from-primary/10 via-primary/5 to-transparent">
       <div className="container mx-auto px-4 py-8 md:py-12">
         <div className="mx-auto max-w-2xl">
           {isMentor ? (

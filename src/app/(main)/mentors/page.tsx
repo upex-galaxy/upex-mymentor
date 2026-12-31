@@ -51,7 +51,7 @@ export default async function MentorsPage({
     <div data-testid="mentorsPage">
       <div
         data-testid="page_header"
-        className="bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-50 dark:from-purple-900/40 dark:via-fuchsia-900/20 dark:to-violet-900/40 py-4 md:py-10"
+        className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent py-4 md:py-10"
       >
         <div className="container mx-auto px-4">
           <h1

@@ -26,7 +26,7 @@ const quickSteps = [
 export function Hero() {
   return (
     <section data-testid="heroSection" className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-50 dark:from-purple-950/20 dark:via-fuchsia-950/20 dark:to-violet-950/20" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent" />
 
       <div className="container relative mx-auto px-4 py-8 md:py-20">
         <div className="mx-auto max-w-4xl text-center">
