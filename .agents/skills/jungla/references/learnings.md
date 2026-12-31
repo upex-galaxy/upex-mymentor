@@ -99,3 +99,11 @@ The first report of the day said a PR would likely need an owner yes because `ed
 ## 2026-12-29 · Staging moved between the owner's yes and the release
 
 The owner approved a release described by its commits, and another PR had merged into staging since. A branch created at the approved SHA (`gh api .../git/refs`) and a PR from it into `main` released exactly that content with green checks. Next time: compare `origin/main..origin/staging` with the approved list before opening the release PR.
+
+## 2026-12-30 · Tech Debt transitions from the catalog are rejected by acli
+
+Merged theme-token tickets stayed in To Do. `acli` answered "No allowed transitions found" for In Progress and Start Working, although `.agents/jira-workflows.json` lists them, and the Atlassian connector is not granted for this site. Nothing was moved. Next time: check the allowed transitions in the Jira UI before planning a status cleanup.
+
+## 2026-12-30 · `gh pr checks --watch` does not end on a release PR
+
+A release branch gets duplicate EDD runs that stay queued, so the watch ran past its timeout while the required check was green. Next time: read `gh pr checks <n> --required` and the status rollup instead of watching.
