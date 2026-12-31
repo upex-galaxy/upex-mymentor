@@ -240,7 +240,7 @@ export default function LoginPage() {
   return (
     <div
       data-testid="loginPage"
-      className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-50 dark:from-purple-900/40 dark:via-fuchsia-900/20 dark:to-violet-900/40"
+      className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent"
     >
       <Suspense fallback={<LoginFormSkeleton />}>
         <LoginForm />

@@ -70,7 +70,7 @@ export function MentorCard({ mentor }: MentorCardProps) {
               data-testid="rating_display"
               className="flex items-center mt-1 text-sm text-muted-foreground"
             >
-              <Star className="h-4 w-4 fill-yellow-400 text-yellow-400 mr-1 shrink-0" />
+              <Star className="h-4 w-4 fill-rating text-rating mr-1 shrink-0" />
               <span className="font-medium text-foreground">
                 {profile.averageRating > 0 ? profile.averageRating.toFixed(1) : "—"}
               </span>

@@ -147,7 +147,7 @@ export function ApplicationDetailView({ application }: ApplicationDetailProps) {
                 <p data-testid="application_rating" className="font-semibold">
                   {application.average_rating !== null ? (
                     <>
-                      <span className="text-amber-500">★</span>{" "}
+                      <span className="text-rating">★</span>{" "}
                       {application.average_rating.toFixed(1)}
                       {application.total_reviews !== null && (
                         <span className="text-muted-foreground text-sm ml-1">
