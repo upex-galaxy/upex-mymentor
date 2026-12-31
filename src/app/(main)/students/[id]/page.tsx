@@ -36,7 +36,7 @@ export default async function StudentProfilePage({
     : null;
 
   return (
-    <div data-testid="studentProfilePage" className="bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-50 dark:from-purple-900/40 dark:via-fuchsia-900/20 dark:to-violet-900/40 py-12">
+    <div data-testid="studentProfilePage" className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent py-12">
         <div className="container mx-auto px-4 max-w-2xl">
           <Card data-testid="profile_card" className="overflow-hidden">
             {/* Header with gradient background */}

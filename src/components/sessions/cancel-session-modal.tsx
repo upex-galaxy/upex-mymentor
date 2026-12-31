@@ -142,7 +142,7 @@ export function CancelSessionModal({
 
           {/* Refund info */}
           <div className="flex items-start gap-2 text-sm text-muted-foreground">
-            <span className="text-green-600 font-medium">
+            <span className="text-success-foreground font-medium">
               Recibiras un reembolso completo.
             </span>
           </div>

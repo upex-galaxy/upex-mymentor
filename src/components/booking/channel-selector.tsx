@@ -114,7 +114,7 @@ export function ChannelSelector({
     return (
       <Card data-testid="channelSelector" className={className}>
         <CardContent className="py-6">
-          <div data-testid="channels_empty_state" className="flex items-center gap-2 text-amber-600 dark:text-amber-500">
+          <div data-testid="channels_empty_state" className="flex items-center gap-2 text-warning-foreground">
             <AlertCircle className="h-5 w-5" />
             <span className="text-sm">
               El mentor no ha configurado canales de comunicación.

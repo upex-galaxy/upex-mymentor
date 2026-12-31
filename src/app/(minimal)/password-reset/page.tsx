@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function PasswordResetPage() {
   return (
-    <div data-testid="passwordResetPage" className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-50 dark:from-purple-900/40 dark:via-fuchsia-900/20 dark:to-violet-900/40">
+    <div data-testid="passwordResetPage" className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent">
       <Card data-testid="page_card" className="w-full max-w-md">
           <CardHeader className="space-y-1 text-center">
             <div className="mx-auto mb-4 h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
