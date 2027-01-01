@@ -145,15 +145,17 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
               className="pl-9 pr-9"
             />
             {keyword && (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon"
                 data-testid="clear_keyword_button"
                 onClick={clearKeyword}
-                className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-sm text-muted-foreground transition-none hover:bg-transparent hover:text-foreground ring-offset-0"
                 aria-label="Limpiar búsqueda"
               >
                 <X className="h-4 w-4" />
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -185,13 +187,14 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
                   {skillOptions.map((option) => {
                     const isSelected = draftSkills.includes(option.value);
                     return (
-                      <button
+                      <Button
                         key={option.value}
                         type="button"
+                        variant="ghost"
                         data-testid="skill_badge"
                         aria-pressed={isSelected}
                         onClick={() => toggleDraftSkill(option.value)}
-                        className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        className="inline-block h-auto min-h-0 whitespace-normal rounded-md p-0 font-normal text-base transition-none hover:bg-transparent hover:text-inherit"
                       >
                         <Badge
                           variant={isSelected ? "default" : "outline"}
@@ -199,7 +202,7 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
                         >
                           {option.label}
                         </Badge>
-                      </button>
+                      </Button>
                     );
                   })}
                 </div>
@@ -239,25 +242,27 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
               className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-xs font-medium"
             >
               <span>{formatSkillLabel(skill)}</span>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 data-testid="remove_filter_button"
                 onClick={() => toggleSkill(skill)}
                 aria-label={`Quitar filtro ${formatSkillLabel(skill)}`}
-                className="rounded-full p-0.5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-block h-auto min-h-0 whitespace-normal rounded-full p-0.5 text-xs text-muted-foreground transition-none ring-offset-0 hover:bg-transparent hover:text-foreground [&_svg]:size-3.5"
               >
                 <X className="h-3.5 w-3.5" />
-              </button>
+              </Button>
             </span>
           ))}
-          <button
+          <Button
             type="button"
+            variant="link"
             data-testid="clear_filters_button"
             onClick={clearFilters}
-            className="text-xs font-medium text-link hover:underline px-1 py-1"
+            className="inline-block h-auto min-h-0 whitespace-normal px-1 py-1 text-xs underline-offset-auto ring-offset-0"
           >
             Limpiar filtros
-          </button>
+          </Button>
         </div>
       )}
 
@@ -268,27 +273,29 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
               Filtrar por especialidad
             </span>
             {hasActiveFilters && (
-              <button
+              <Button
                 type="button"
+                variant="link"
                 data-testid="clear_filters_button"
                 onClick={clearFilters}
-                className="text-xs font-medium text-link hover:underline"
+                className="inline-block h-auto min-h-0 whitespace-normal p-0 text-xs underline-offset-auto ring-offset-0"
               >
                 Limpiar filtros
-              </button>
+              </Button>
             )}
           </div>
           <div className="flex flex-wrap gap-2">
             {skillOptions.map((option) => {
               const isSelected = selectedSkills.includes(option.value);
               return (
-                <button
+                <Button
                   key={option.value}
                   type="button"
+                        variant="ghost"
                   data-testid="skill_badge"
                   aria-pressed={isSelected}
                   onClick={() => toggleSkill(option.value)}
-                  className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="inline-block h-auto min-h-0 whitespace-normal rounded-md p-0 font-normal text-base transition-none hover:bg-transparent hover:text-inherit"
                 >
                   <Badge
                     variant={isSelected ? "default" : "outline"}
@@ -296,7 +303,7 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
                   >
                     {option.label}
                   </Badge>
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -315,15 +322,16 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
                   className="flex items-center justify-between p-2 rounded-md bg-muted"
                 >
                   <span className="text-sm truncate">{formatSkillLabel(skill)}</span>
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
                     data-testid="remove_filter_button"
                     onClick={() => toggleSkill(skill)}
                     aria-label={`Quitar filtro ${formatSkillLabel(skill)}`}
-                    className="text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                    className="inline-block h-auto min-h-0 whitespace-normal rounded-sm p-0 text-base font-normal text-muted-foreground transition-none ring-offset-0 hover:bg-transparent hover:text-foreground"
                   >
                     <X className="h-4 w-4" />
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>
