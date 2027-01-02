@@ -23,12 +23,18 @@
       "name": "mentor-discovery",
       "door": "src/features/mentor-discovery/index.ts",
       "exports": [
+        "MAX_RATE_LIMIT",
+        "MAX_RATE_PARAM",
+        "MaxRateParse",
         "MentorListQuery",
         "MentorListResult",
         "SkillOption",
         "formatSkillLabel",
         "listMentors",
-        "normalizeSkillOptions"
+        "normalizeSkillOptions",
+        "parseMaxHourlyRate",
+        "resolveMaxHourlyRate",
+        "serializeMaxHourlyRate"
       ]
     },
     {

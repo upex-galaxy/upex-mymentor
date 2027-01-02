@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createServerFromRequest } from '@/lib/supabase/server'
+import { MAX_RATE_PARAM, parseMaxHourlyRate } from '@/features/mentor-discovery'
 
 const PAGE_SIZE = 20
 
@@ -11,6 +12,7 @@ const PAGE_SIZE = 20
  * Query Parameters:
  * - keyword: Search term for name, description, or specialties
  * - skill: Filter by specialty (can be repeated for multiple skills)
+ * - maxRate: Maximum hourly rate in USD, inclusive (invalid values are rejected with 400)
  * - cursor: Pagination cursor in format "rating:id"
  * - limit: Number of results per page (default: 20, max: 50)
  *
@@ -28,6 +30,15 @@ export async function GET(request: Request) {
     50
   )
 
+  const maxRate = parseMaxHourlyRate(searchParams.getAll(MAX_RATE_PARAM))
+  if (maxRate.status === 'invalid') {
+    return NextResponse.json(
+      { error: 'Invalid maxRate: provide a non-negative amount in USD' },
+      { status: 400 }
+    )
+  }
+  const maxHourlyRate = maxRate.status === 'valid' ? maxRate.value : undefined
+
   const supabase = await createServerFromRequest(request)
 
   let mentorsResult
@@ -43,6 +54,10 @@ export async function GET(request: Request) {
       searchQuery = searchQuery.contains('specialties', skills)
     }
 
+    if (maxHourlyRate !== undefined) {
+      searchQuery = searchQuery.lte('hourly_rate', maxHourlyRate)
+    }
+
     // Apply cursor-based pagination
     searchQuery = searchQuery.limit(limit + 1)
 
@@ -50,7 +65,7 @@ export async function GET(request: Request) {
       const [cursorRating, cursorId] = cursor.split(':')
       const ratingNum = parseFloat(cursorRating)
 
-      if (ratingNum === 0 || isNaN(ratingNum)) {
+      if (isNaN(ratingNum)) {
         // Cursor is from NULL rating - only get NULLs with higher id
         searchQuery = searchQuery.is('average_rating', null).gt('id', cursorId)
       } else {
@@ -74,6 +89,10 @@ export async function GET(request: Request) {
       mentorQuery = mentorQuery.contains('specialties', skills)
     }
 
+    if (maxHourlyRate !== undefined) {
+      mentorQuery = mentorQuery.lte('hourly_rate', maxHourlyRate)
+    }
+
     // Apply cursor-based pagination
     mentorQuery = mentorQuery
       .order('average_rating', { ascending: false, nullsFirst: false })
@@ -84,7 +103,7 @@ export async function GET(request: Request) {
       const [cursorRating, cursorId] = cursor.split(':')
       const ratingNum = parseFloat(cursorRating)
 
-      if (ratingNum === 0 || isNaN(ratingNum)) {
+      if (isNaN(ratingNum)) {
         // Cursor is from NULL rating - only get NULLs with higher id
         mentorQuery = mentorQuery.is('average_rating', null).gt('id', cursorId)
       } else {
@@ -115,7 +134,7 @@ export async function GET(request: Request) {
   // Create cursor for next page
   const lastMentor = mentors[mentors.length - 1]
   const nextCursor = lastMentor
-    ? `${lastMentor.average_rating || 0}:${lastMentor.id}`
+    ? `${lastMentor.average_rating ?? 'null'}:${lastMentor.id}`
     : undefined
 
   return NextResponse.json({

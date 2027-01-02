@@ -102,6 +102,7 @@ Uses cursor-based pagination for efficient navigation. The cursor format is "rat
 **Filtering:**
 - \`keyword\`: Search across name, description, and specialties (case-insensitive)
 - \`skill\`: Filter by specialty (can be repeated for multiple skills)
+- \`maxRate\`: Maximum hourly rate in USD, inclusive (decimals and 0 allowed). Mentors without an hourly rate are excluded while it applies. Combines with \`keyword\` and \`skill\`. A negative or non-numeric value is rejected with 400
 
 **Sorting:**
 Results are sorted by:
@@ -122,6 +123,10 @@ This is a public endpoint - anyone can browse mentors.
         description: 'Filter by specialty (can be repeated)',
         example: ['React', 'TypeScript'],
       }),
+      maxRate: z.string().optional().openapi({
+        description: 'Maximum hourly rate in USD (inclusive). Non-negative number, decimals allowed, 0 is valid',
+        example: '35',
+      }),
       cursor: z.string().optional().openapi({
         description: 'Pagination cursor from previous response',
         example: '4.5:550e8400-e29b-41d4-a716-446655440000',
@@ -138,6 +143,16 @@ This is a public endpoint - anyone can browse mentors.
       content: {
         'application/json': {
           schema: ListMentorsResponseSchema,
+        },
+      },
+    },
+    400: {
+      description: 'Invalid maxRate: negative or non-numeric value',
+      content: {
+        'application/json': {
+          schema: z.object({
+            error: z.string(),
+          }),
         },
       },
     },

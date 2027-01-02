@@ -7,6 +7,7 @@ type ProfileRow = Database['public']['Tables']['profiles']['Row']
 export interface MentorListQuery {
   keyword: string
   skills: string[]
+  maxHourlyRate?: number
   cursor?: string
   pageSize: number
 }
@@ -63,11 +64,18 @@ function applyCursorFilter<T extends {
   )
 }
 
+function applyMaxRateFilter<T extends { lte: (col: string, val: number) => T }>(
+  query: T,
+  maxHourlyRate?: number
+): T {
+  return maxHourlyRate === undefined ? query : query.lte('hourly_rate', maxHourlyRate)
+}
+
 export async function fetchVerifiedMentors(
   supabase: SupabaseClient<Database>,
   input: MentorListQuery
 ): Promise<MentorListResult> {
-  const { keyword, skills, cursor, pageSize } = input
+  const { keyword, skills, maxHourlyRate, cursor, pageSize } = input
 
   let mentorsResult
   if (keyword) {
@@ -77,6 +85,7 @@ export async function fetchVerifiedMentors(
     if (skills.length > 0) {
       searchQuery = searchQuery.contains('specialties', skills)
     }
+    searchQuery = applyMaxRateFilter(searchQuery, maxHourlyRate)
     searchQuery = applyCursorFilter(searchQuery.limit(pageSize + 1), cursor)
     mentorsResult = await searchQuery
   } else {
@@ -89,6 +98,7 @@ export async function fetchVerifiedMentors(
     if (skills.length > 0) {
       mentorQuery = mentorQuery.contains('specialties', skills)
     }
+    mentorQuery = applyMaxRateFilter(mentorQuery, maxHourlyRate)
     mentorQuery = applyCursorFilter(
       mentorQuery
         .order('average_rating', { ascending: false, nullsFirst: false })
@@ -121,9 +131,11 @@ export async function fetchVerifiedMentors(
   const allFetchedMentors = (mentorsData || []).map(transformToMentor)
   const hasNextPage = allFetchedMentors.length > pageSize
   const mentors = hasNextPage ? allFetchedMentors.slice(0, pageSize) : allFetchedMentors
-  const lastMentor = mentors[mentors.length - 1]
-  const nextCursor = lastMentor
-    ? `${lastMentor.profile.averageRating}:${lastMentor.id}`
+  const lastRow = hasNextPage
+    ? (mentorsData || [])[pageSize - 1]
+    : (mentorsData || [])[(mentorsData || []).length - 1]
+  const nextCursor = lastRow
+    ? `${lastRow.average_rating ?? 'null'}:${lastRow.id}`
     : undefined
 
   return {

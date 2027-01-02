@@ -4,7 +4,11 @@ import { MentorFilters } from "@/components/mentors/mentor-filters";
 import { MentorPagination } from "@/components/mentors/mentor-pagination";
 import { ClearSearchButton } from "@/components/mentors/clear-search-button";
 import { RetryMentorsButton } from "@/components/mentors/retry-mentors-button";
-import { listMentors } from "@/features/mentor-discovery";
+import {
+  listMentors,
+  MAX_RATE_PARAM,
+  resolveMaxHourlyRate,
+} from "@/features/mentor-discovery";
 
 const PAGE_SIZE = 20;
 
@@ -14,6 +18,7 @@ export default async function MentorsPage({
   searchParams: Promise<{
     keyword?: string;
     skill?: string | string[];
+    maxRate?: string | string[];
     cursor?: string;
     page?: string;
   }>;
@@ -27,6 +32,7 @@ export default async function MentorsPage({
     : params.skill
       ? [params.skill]
       : [];
+  const maxHourlyRate = resolveMaxHourlyRate(params[MAX_RATE_PARAM]);
   const cursor = params.cursor;
   const currentPage = Math.max(1, Number.parseInt(params.page || "1", 10) || 1);
 
@@ -40,12 +46,15 @@ export default async function MentorsPage({
   } = await listMentors(supabase, {
     keyword,
     skills,
+    maxHourlyRate,
     cursor,
     pageSize: PAGE_SIZE,
   });
 
   const hasPreviousPage = currentPage > 1;
-  const hasFiltersApplied = Boolean(keyword || skills.length > 0);
+  const hasFiltersApplied = Boolean(
+    keyword || skills.length > 0 || maxHourlyRate !== undefined
+  );
 
   return (
     <div data-testid="mentorsPage">
@@ -141,7 +150,9 @@ export default async function MentorsPage({
                 >
                   {keyword
                     ? "No encontramos mentores que coincidan con tu búsqueda. Prueba con otro término o limpia los filtros."
-                    : "No se encontraron mentores con las especialidades seleccionadas."}
+                    : maxHourlyRate !== undefined
+                      ? `No hay mentores que cumplan los filtros con una tarifa de hasta ${maxHourlyRate} USD por hora. Sube el máximo o limpia los filtros.`
+                      : "No se encontraron mentores con las especialidades seleccionadas."}
                 </p>
                 {hasFiltersApplied && <ClearSearchButton />}
               </div>
