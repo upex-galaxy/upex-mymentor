@@ -55,6 +55,7 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [draftSkills, setDraftSkills] = useState<string[]>(selectedSkills);
   const isFirstRender = useRef(true);
+  const lastUrlRef = useRef(searchParams.toString());
 
   const [debouncedKeyword] = useDebounce(keyword, DEBOUNCE_MS);
   const [debouncedMaxRate] = useDebounce(maxRateInput, DEBOUNCE_MS);
@@ -93,6 +94,16 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
       return;
     }
 
+    // A run caused by the URL or by a pending debounce holds stale input and would undo an external clear.
+    const urlKey = searchParams.toString();
+    if (lastUrlRef.current !== urlKey) {
+      lastUrlRef.current = urlKey;
+      return;
+    }
+    if (debouncedKeyword !== keyword || debouncedMaxRate !== maxRateInput) {
+      return;
+    }
+
     const nextParams = new URLSearchParams();
     const trimmedKeyword = debouncedKeyword.trim();
     if (trimmedKeyword) {
@@ -121,7 +132,7 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
 
     const queryString = nextParams.toString();
     router.replace(queryString ? `${pathname}?${queryString}` : pathname);
-  }, [debouncedKeyword, debouncedMaxRate, selectedSkills, pathname, router, searchParams]);
+  }, [keyword, maxRateInput, debouncedKeyword, debouncedMaxRate, selectedSkills, pathname, router, searchParams]);
 
   const toggleSkill = (skill: string) => {
     setSelectedSkills((prev) =>
