@@ -18,8 +18,16 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useDebounce } from "use-debounce";
 import {
   formatSkillLabel,
+  MAX_RATE_PARAM,
   normalizeSkillOptions,
+  parseMaxHourlyRate,
+  serializeMaxHourlyRate,
 } from "@/features/mentor-discovery";
+
+function committedMaxRate(raw: string | null): string {
+  const parsed = parseMaxHourlyRate(raw);
+  return parsed.status === "valid" ? serializeMaxHourlyRate(parsed.value) : "";
+}
 
 interface MentorFiltersProps {
   allSkills: string[];
@@ -27,6 +35,7 @@ interface MentorFiltersProps {
 
 const MAX_KEYWORD_LENGTH = 100;
 const DEBOUNCE_MS = 300;
+const MAX_RATE_INPUT_LENGTH = 12;
 
 export function MentorFilters({ allSkills }: MentorFiltersProps) {
   const router = useRouter();
@@ -36,20 +45,42 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
   const initialKeyword = searchParams.get("keyword") || "";
   const initialSkillsKey = searchParams.getAll("skill").join("\u0000");
 
+  const initialMaxRate = searchParams.get(MAX_RATE_PARAM) || "";
+
   const [keyword, setKeyword] = useState(initialKeyword);
+  const [maxRateInput, setMaxRateInput] = useState(initialMaxRate);
   const [selectedSkills, setSelectedSkills] = useState<string[]>(
     initialSkillsKey ? initialSkillsKey.split("\u0000") : []
   );
   const [dialogOpen, setDialogOpen] = useState(false);
   const [draftSkills, setDraftSkills] = useState<string[]>(selectedSkills);
   const isFirstRender = useRef(true);
+  const lastUrlRef = useRef(searchParams.toString());
 
   const [debouncedKeyword] = useDebounce(keyword, DEBOUNCE_MS);
+  const [debouncedMaxRate] = useDebounce(maxRateInput, DEBOUNCE_MS);
+  const maxRateParse = parseMaxHourlyRate(maxRateInput);
   const skillOptions = useMemo(() => normalizeSkillOptions(allSkills), [allSkills]);
 
   useEffect(() => {
     setKeyword(initialKeyword);
   }, [initialKeyword]);
+
+  useEffect(() => {
+    setMaxRateInput((prev) => {
+      const typed = parseMaxHourlyRate(prev);
+      const fromUrl = parseMaxHourlyRate(initialMaxRate);
+      if (typed.status === "invalid" && fromUrl.status === "none") return prev;
+      if (
+        typed.status === "valid" &&
+        fromUrl.status === "valid" &&
+        typed.value === fromUrl.value
+      ) {
+        return prev;
+      }
+      return initialMaxRate;
+    });
+  }, [initialMaxRate]);
 
   useEffect(() => {
     const nextSkills = initialSkillsKey ? initialSkillsKey.split("\u0000") : [];
@@ -63,12 +94,26 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
       return;
     }
 
+    // A run caused by the URL or by a pending debounce holds stale input and would undo an external clear.
+    const urlKey = searchParams.toString();
+    if (lastUrlRef.current !== urlKey) {
+      lastUrlRef.current = urlKey;
+      return;
+    }
+    if (debouncedKeyword !== keyword || debouncedMaxRate !== maxRateInput) {
+      return;
+    }
+
     const nextParams = new URLSearchParams();
     const trimmedKeyword = debouncedKeyword.trim();
     if (trimmedKeyword) {
       nextParams.set("keyword", trimmedKeyword);
     }
     selectedSkills.forEach((skill) => nextParams.append("skill", skill));
+    const nextMaxRate = committedMaxRate(debouncedMaxRate);
+    if (nextMaxRate) {
+      nextParams.set(MAX_RATE_PARAM, nextMaxRate);
+    }
 
     const currentComparable = new URLSearchParams();
     const currentKeyword = (searchParams.get("keyword") || "").trim();
@@ -76,6 +121,10 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
       currentComparable.set("keyword", currentKeyword);
     }
     searchParams.getAll("skill").forEach((skill) => currentComparable.append("skill", skill));
+    const currentMaxRate = committedMaxRate(searchParams.get(MAX_RATE_PARAM));
+    if (currentMaxRate) {
+      currentComparable.set(MAX_RATE_PARAM, currentMaxRate);
+    }
 
     if (nextParams.toString() === currentComparable.toString()) {
       return;
@@ -83,7 +132,7 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
 
     const queryString = nextParams.toString();
     router.replace(queryString ? `${pathname}?${queryString}` : pathname);
-  }, [debouncedKeyword, selectedSkills, pathname, router, searchParams]);
+  }, [keyword, maxRateInput, debouncedKeyword, debouncedMaxRate, selectedSkills, pathname, router, searchParams]);
 
   const toggleSkill = (skill: string) => {
     setSelectedSkills((prev) =>
@@ -99,6 +148,7 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
 
   const clearFilters = () => {
     setKeyword("");
+    setMaxRateInput("");
     setSelectedSkills([]);
     setDraftSkills([]);
   };
@@ -119,7 +169,9 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
     setDialogOpen(false);
   };
 
-  const hasActiveFilters = Boolean(keyword.trim() || selectedSkills.length > 0);
+  const hasActiveFilters = Boolean(
+    keyword.trim() || maxRateInput.trim() || selectedSkills.length > 0
+  );
 
   return (
     <div data-testid="mentorFilters" className="lg:sticky lg:top-20 space-y-4 lg:space-y-6">
@@ -228,6 +280,41 @@ export function MentorFilters({ allSkills }: MentorFiltersProps) {
             </DialogContent>
           </Dialog>
         </div>
+      </div>
+
+      <div data-testid="max_rate_filter">
+        <label
+          htmlFor="mentor-max-rate"
+          data-testid="max_rate_label"
+          className="text-sm font-medium mb-1.5 block"
+        >
+          Tarifa máxima por hora (USD)
+        </label>
+        <Input
+          id="mentor-max-rate"
+          data-testid="max_rate_input"
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          placeholder="Ej. 35"
+          value={maxRateInput}
+          onChange={(e) => setMaxRateInput(e.target.value)}
+          maxLength={MAX_RATE_INPUT_LENGTH}
+          aria-invalid={maxRateParse.status === "invalid"}
+          aria-describedby={
+            maxRateParse.status === "invalid" ? "mentor-max-rate-error" : undefined
+          }
+        />
+        {maxRateParse.status === "invalid" && (
+          <p
+            id="mentor-max-rate-error"
+            data-testid="max_rate_error"
+            role="alert"
+            className="mt-1.5 text-xs text-destructive"
+          >
+            Ingresa un monto válido en USD (un número mayor o igual a 0).
+          </p>
+        )}
       </div>
 
       {selectedSkills.length > 0 && (
