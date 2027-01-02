@@ -115,3 +115,12 @@ Two commands were denied whole by the built-in safety check: one removed the `wo
 ## 2026-12-31 · Two learnings were committed as a condensed-output placeholder
 
 The 2026-12-27 and 2026-12-28 entries landed as "see remaining" markers because the file was read through condensed command output and written back. Both are restored above from the run folder. Next time: redirect the file to disk (or use `rtk bypass`) before editing it, and search the result for the marker before committing.
+
+## 2027-01-01 · A UI slice can be checked on the public Vercel preview
+
+The MYM-246 worker could not open a browser. The PR preview answered 200 without auth, so the home session compared it with staging by reading box sizes and computed styles of each `data-testid` on desktop, mobile and the open dialog. Next time: do this before merging any visual slice, and say which themes were not checked.
+
+## 2027-01-01 · G4 has no proactive slot of its own
+
+The three proactive blocks went to the first mission, the promotion and the student stock, and the G4 sweep was skipped two days running. Next time: run G4 in the first block of the day before the mission slice, or propose to the owners which duty gives up its block.
+
